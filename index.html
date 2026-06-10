@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="متابعتي">
+<meta name="theme-color" content="#11161F">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC80lEQVR42u3cv0tVYRjAcZXWBh1cGoSGIGiQgnAwiEBwqJBIKCJCRERCyED6QTRE1CBUICERISGhYIRYgyBIPxxEURqCIKittaXd0z9wvHRub+e855zPB3fhuV+e573LbW3v7GqBNG1GgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxIA4QB+JAHIgDcSAOxIE4EAfiAHEgDsSBOBAH4kAciANxIA4QB3vbV+y//7H9ymfQ2MFjl+oYx/etuWR318dvc6RIksQHII694rA2otba3tlVyD/+tjFr+n/pUM9QvTZH45uyv+NA3Qr4/euns+KmlGYgkW6OWsYR3UCKeXN8/fRMDZkcPjFal81hbfgqKw5fZTP68v6puTfhyMmr1d8c1oaz4kusOGwOb45QPq8+MfSmdfddq/TmcFOcFTfFWclmZ2XKxP/R0f7Jam4Oa8NZEYc4monDa9SbI83m2wfGHcTxM7ertjncFGelQR1uirOSZmPpnlkH1DNwtzqbw1PUWfHgEIc4vDlCWV+8Y9DB9Q7er8LmsDacFa/Rqsnlx1uSxF/wv48LN0u/OT7M33BWnBU3RRxeo77KBrE2d92I/6tTlx+VdXNYG86KOMThNerNEcrq7Lj55qBvaLp8m8PacFY8OJyVjFaejxlubvpHZsq0OdwUZ8VNEYc4vDlCeTczbLI5Oz32oiSbw9pwVrxGnZVslqevGGshzo6/jH1zeIo6K26KOGwOb45Q3jy+aKYFOjcxH+/msDaclUZ1mKmzkuL11KCBFu785GKMm8NNcVZ8iRWHzeHNEerNsfBwwDQjceHWUlybw01xVtwUZwVy+vEWxIE4EAfiMALEgTgQB+JAHIgDcSAOxIE4QByIA3EgDsSBOBAH4kAciAPEgTgQB+JAHIgDcSAOxIE4QByIA3EgDsSBOBAH4kAciANxgDgQB+JAHIiDuPwB8Y2xOVq1tHwAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC80lEQVR42u3cv0tVYRjAcZXWBh1cGoSGIGiQgnAwiEBwqJBIKCJCRERCyED6QTRE1CBUICERISGhYIRYgyBIPxxEURqCIKittaXd0z9wvHRub+e855zPB3fhuV+e573LbW3v7GqBNG1GgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxIA4QB+JAHIgDcSAOxIE4EAfiAHEgDsSBOBAH4kAciANxIA4QB3vbV+y//7H9ymfQ2MFjl+oYx/etuWR318dvc6RIksQHII694rA2otba3tlVyD/+tjFr+n/pUM9QvTZH45uyv+NA3Qr4/euns+KmlGYgkW6OWsYR3UCKeXN8/fRMDZkcPjFal81hbfgqKw5fZTP68v6puTfhyMmr1d8c1oaz4kusOGwOb45QPq8+MfSmdfddq/TmcFOcFTfFWclmZ2XKxP/R0f7Jam4Oa8NZEYc4monDa9SbI83m2wfGHcTxM7ertjncFGelQR1uirOSZmPpnlkH1DNwtzqbw1PUWfHgEIc4vDlCWV+8Y9DB9Q7er8LmsDacFa/Rqsnlx1uSxF/wv48LN0u/OT7M33BWnBU3RRxeo77KBrE2d92I/6tTlx+VdXNYG86KOMThNerNEcrq7Lj55qBvaLp8m8PacFY8OJyVjFaejxlubvpHZsq0OdwUZ8VNEYc4vDlCeTczbLI5Oz32oiSbw9pwVrxGnZVslqevGGshzo6/jH1zeIo6K26KOGwOb45Q3jy+aKYFOjcxH+/msDaclUZ1mKmzkuL11KCBFu785GKMm8NNcVZ8iRWHzeHNEerNsfBwwDQjceHWUlybw01xVtwUZwVy+vEWxIE4EAfiMALEgTgQB+JAHIgDcSAOxIE4QByIA3EgDsSBOBAH4kAciAPEgTgQB+JAHIgDcSAOxIE4QByIA3EgDsSBOBAH4kAciANxgDgQB+JAHIiDuPwB8Y2xOVq1tHwAAAAASUVORK5CYII=">
+<title>متابعتي المالية — 2026 → 2029</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#11161F; --surface:#171E29; --raised:#1F2733; --line:#2A3442;
+  --txt:#E9EDF2; --mut:#9AA7B8; --gold:#D9C49A; --gold-deep:#B79A6B;
+  --teal:#8FC9AE; --cyan:#9DBBDF; --red:#DC9D99; --amber:#D9BC8C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:var(--txt);font-family:'Cairo',Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+body{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit;color:var(--txt);background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;width:100%;outline:none;transition:border-color .15s}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input:disabled{opacity:.45}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ── header ── */
+header{padding:calc(22px + env(safe-area-inset-top)) 20px 10px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:18px;font-weight:800;letter-spacing:.3px}
+header .sub{font-size:11px;color:var(--mut);font-weight:600}
+.brand-dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));display:inline-block;margin-left:8px;transform:rotate(45deg)}
+
+/* ── tabs ── */
+nav{position:fixed;bottom:0;right:0;left:0;margin:0 auto;max-width:520px;display:flex;padding-bottom:env(safe-area-inset-bottom);background:rgba(17,22,31,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:50}
+nav button{flex:1;padding:11px 4px 13px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--mut);transition:color .15s}
+nav button.on{color:var(--gold)}
+nav button .ic{font-size:19px;line-height:1}
+nav button.on .ic{filter:drop-shadow(0 0 6px rgba(217,196,154,.45))}
+
+/* ── layout ── */
+main{padding:6px 16px 24px}
+.view{display:none;animation:fadein .25s ease}
+.view.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h3{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:10px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.lbl{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:6px;display:block}
+.big{font-size:26px;font-weight:800}
+.tiny{font-size:11px;color:var(--mut)}
+.gold-t{color:var(--gold)} .teal-t{color:var(--teal)} .red-t{color:var(--red)} .cyan-t{color:var(--cyan)}
+
+/* ── ingot signature ── */
+.ingot-wrap{display:flex;flex-direction:column;align-items:center;padding:8px 0 4px}
+.ingot{width:200px;height:84px;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);background:var(--raised);border:none;position:relative;overflow:hidden}
+.ingot .fill{position:absolute;bottom:0;right:0;left:0;height:0%;background:linear-gradient(180deg,#EFE3C4 0%,var(--gold) 50%,var(--gold-deep) 100%);transition:height 1.1s cubic-bezier(.22,1,.36,1)}
+.ingot .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 45%,transparent 60%)}
+.ingot-pct{margin-top:10px;font-size:30px;font-weight:800;color:var(--gold)}
+.ingot-sub{font-size:12px;color:var(--mut);font-weight:600}
+
+/* ── bars & chips ── */
+.bar{height:8px;background:var(--raised);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--teal);transition:width .5s ease}
+.bar i.over{background:var(--red)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;background:var(--raised);border:1px solid var(--line)}
+.chip.ok{color:var(--teal);border-color:rgba(143,201,174,.4)}
+.chip.bad{color:var(--red);border-color:rgba(220,157,153,.45)}
+.chip.mid{color:var(--gold);border-color:rgba(232,194,104,.4)}
+
+/* ── day nav ── */
+.daynav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.daynav button{width:44px;height:44px;border-radius:12px;background:var(--raised);border:1px solid var(--line);font-size:18px;color:var(--gold)}
+.daynav .dateinfo{flex:1;text-align:center}
+.daynav .dname{font-size:15px;font-weight:800}
+.daynav .fmon{font-size:11px;color:var(--gold);font-weight:700}
+input[type=date]{color-scheme:dark}
+
+.convert{display:flex;align-items:center;justify-content:space-between;background:var(--raised);border:1px dashed var(--gold-deep);border-radius:12px;padding:10px 14px;margin-top:8px}
+.savebtn{width:100%;padding:15px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#241C0E;font-weight:800;font-size:16px;margin-top:4px;transition:transform .1s}
+.savebtn:active{transform:scale(.98)}
+.toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%);background:var(--teal);color:#13261E;font-weight:800;padding:10px 22px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.toast.show{opacity:1}
+
+/* ── entries list ── */
+.entry{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);font-size:13px}
+.entry:last-child{border:none}
+.entry .d{color:var(--mut);font-weight:600}
+
+/* ── month selector ── */
+.mselect{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+.mselect::-webkit-scrollbar{display:none}
+.mselect button{flex:0 0 auto;padding:8px 14px;border-radius:99px;background:var(--raised);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mut)}
+.mselect button.on{background:var(--gold);color:#241C0E;border-color:var(--gold)}
+
+.vsrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.vsrow .a{font-size:20px;font-weight:800}
+.vsrow .p{font-size:12px;color:var(--mut)}
+
+/* ── plan table ── */
+.plan-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.plan-card.trip{border-color:rgba(143,201,174,.5)}
+.plan-card.jam{border-color:rgba(217,196,154,.5)}
+.pc-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.pc-top .m{font-weight:800;font-size:14px}
+.pc-top .per{font-size:10px;color:var(--mut)}
+.pc-cum{font-size:13px;font-weight:800;color:var(--gold)}
+.split{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--raised);margin:8px 0 6px}
+.split i{display:block;height:100%}
+.split .sp-trip{background:var(--gold)}
+.split .sp-save{background:var(--teal)}
+.pc-nums{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.pc-nums .t1{color:var(--gold)} .pc-nums .t2{color:var(--teal)}
+.pc-foot{font-size:11px;color:var(--mut);margin-top:6px}
+.pc-trip{margin-top:8px;background:rgba(143,201,174,.1);border:1px dashed rgba(143,201,174,.5);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--teal)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.entry{cursor:pointer;border-radius:8px;transition:background .12s}
+.entry:hover{background:var(--raised)}
+.del-btn{color:var(--red);font-size:15px;padding:4px 8px;border-radius:8px;flex:0 0 auto}
+.edit-hint{font-size:11px;color:var(--mut);text-align:center;margin-top:10px}
+
+/* settings */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border:none}
+.set-row input{width:110px;text-align:center;padding:8px}
+.danger-btn{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(220,157,153,.5);color:var(--red);font-weight:700;margin-top:12px}
+.loader{text-align:center;padding:60px 0;color:var(--mut);font-weight:700}
+.statusline{font-size:15px;font-weight:800;text-align:center;padding:12px;border-radius:12px;background:var(--raised);margin-top:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1><span class="brand-dot"></span>متابعتي المالية</h1>
+    <div class="sub">يونيو 2026 → ديسمبر 2028 • شهر مالي 21→20</div>
+  </div>
+  <div class="chip mid num" id="hdrCum">—</div>
+</header>
+
+<main>
+  <div class="loader" id="loader">… جارٍ تحميل بياناتك</div>
+
+  <!-- ═══ اليوم ═══ -->
+  <section class="view" id="v-day">
+    <div class="daynav">
+      <button id="nextD" aria-label="اليوم التالي">‹</button>
+      <div class="dateinfo">
+        <div class="dname" id="dName">—</div>
+        <div class="fmon" id="dFmon">—</div>
+      </div>
+      <button id="prevD" aria-label="اليوم السابق">›</button>
+    </div>
+    <div class="card">
+      <label class="lbl" for="dDate">التاريخ</label>
+      <input type="date" id="dDate">
+    </div>
+    <div class="card">
+      <label class="lbl" for="inExp">💸 مصروف اليوم (د.ك)</label>
+      <input type="number" inputmode="decimal" step="0.1" min="0" id="inExp" placeholder="0.0">
+      <div class="tiny" id="limitNote" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <label class="lbl" for="inGold">🥇 ربح الذهب اليوم (بالدولار $)</label>
+      <input type="number" inputmode="decimal" step="1" min="0" id="inGold" placeholder="0">
+      <div class="convert">
+        <span class="tiny">التحويل للدينار</span>
+        <span class="num gold-t" style="font-weight:800" id="goldKwd">0.0 د.ك</span>
+      </div>
+      <div class="tiny" id="goldNote" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <label class="lbl" for="inNote">📝 ملاحظة (اختياري)</label>
+      <input type="text" id="inNote" placeholder="مثال: عشاء، بنزين…">
+    </div>
+    <button class="savebtn" id="saveBtn">حفظ اليوم</button>
+    <div class="edit-hint">✏️ للتعديل: افتح نفس اليوم، غيّر الرقم، واحفظ مرة ثانية</div>
+    <div class="card" style="margin-top:14px">
+      <h3>آخر الأيام المسجلة بهذا الشهر المالي</h3>
+      <div id="recentList"><div class="tiny">لا توجد تسجيلات بعد — ابدأ بأول يوم!</div></div>
+    </div>
+  </section>
+
+  <!-- ═══ الشهر ═══ -->
+  <section class="view" id="v-month">
+    <div class="mselect" id="mSelect"></div>
+    <div class="card">
+      <div class="vsrow"><span class="a red-t num" id="mExpA">—</span><span class="chip" id="mDays">0 يوم</span></div>
+      <div class="tiny">المصروف الفعلي <span class="num" id="mExpP"></span></div>
+      <div class="bar"><i id="mExpBar"></i></div>
+    </div>
+    <div class="card">
+      <div class="vsrow"><span class="a gold-t num" id="mGoldA">—</span><span class="tiny num" id="mGoldUsd"></span></div>
+      <div class="tiny">ربح الذهب الفعلي <span class="num" id="mGoldP"></span></div>
+      <div class="bar"><i id="mGoldBar" style="background:var(--gold)"></i></div>
+    </div>
+    <div class="card">
+      <div class="vsrow"><span class="a teal-t num" id="mSaveA">—</span><span id="mStatus" class="chip">—</span></div>
+      <div class="tiny">توفير الشهر الفعلي • المخطط <span class="num" id="mSaveP"></span></div>
+    </div>
+    <div class="card" id="mPotCard">
+      <h3>✈ وعاء السفرة</h3>
+      <div id="mPotInfo" class="tiny" style="font-size:13px;line-height:1.9">—</div>
+    </div>
+    <div class="card">
+      <h3>📝 تسجيلات هذا الشهر — اضغط أي يوم للتعديل</h3>
+      <div id="mEntries"><div class="tiny">لا توجد تسجيلات</div></div>
+    </div>
+  </section>
+
+  <!-- ═══ الخطة ═══ -->
+  <section class="view" id="v-plan">
+    <div class="legend">
+      <span class="chip" style="color:var(--gold)">💰 شهر جمعية/بونص</span>
+      <span class="chip" style="color:var(--teal)">✈ شهر سفرة</span>
+    </div>
+    <div id="planList"></div>
+  </section>
+
+  <!-- ═══ اللوحة ═══ -->
+  <section class="view" id="v-dash">
+    <div class="card">
+      <div class="ingot-wrap">
+        <div class="ingot"><div class="fill" id="ingotFill"></div><div class="shine"></div></div>
+        <div class="ingot-pct num" id="dashPct">0%</div>
+        <div class="ingot-sub">من هدفك النهائي <span class="num">28,754 د.ك</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="card"><h3>💰 وفرت فعلياً</h3><div class="big teal-t num" id="dashSaved">0</div><div class="tiny">د.ك</div></div>
+      <div class="card"><h3>💸 صرفت كلياً</h3><div class="big red-t num" id="dashSpent">0</div><div class="tiny">د.ك</div></div>
+    </div>
+    <div class="row">
+      <div class="card"><h3>🥇 الذهب ($)</h3><div class="big cyan-t num" id="dashGoldU">0</div><div class="tiny">دولار</div></div>
+      <div class="card"><h3>🥇 الذهب (د.ك)</h3><div class="big gold-t num" id="dashGoldK">0</div><div class="tiny">د.ك</div></div>
+    </div>
+    <div class="card"><h3>💰 الذهب (د.ك) + المصروف</h3><div class="big num" id="dashCombo">0 <span class="tiny">د.ك</span></div></div>
+    <div class="statusline" id="dashStatus">⏳ ابدأ التسجيل اليومي أولاً</div>
+    <div class="card" style="margin-top:14px">
+      <h3>⚙️ الإعدادات</h3>
+      <div class="set-row"><span class="tiny" style="font-size:13px">سعر صرف الدولار (د.ك)</span><input type="number" step="0.001" id="setRate"></div>
+      <div class="set-row"><span class="tiny" style="font-size:13px">حدّي اليومي للمصروف (د.ك)</span><input type="number" step="1" id="setLimit"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="danger-btn" style="border-color:rgba(217,196,154,.5);color:var(--gold)" id="expBtn">📤 نسخ بياناتي</button>
+        <button class="danger-btn" style="border-color:rgba(157,187,223,.5);color:var(--cyan)" id="impBtn">📥 استيراد</button>
+      </div>
+      <button class="danger-btn" id="resetBtn">🗑 مسح كل بياناتي والبدء من جديد</button>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-v="day" class="on"><span class="ic">☀️</span>اليوم</button>
+  <button data-v="month"><span class="ic">📆</span>الشهر</button>
+  <button data-v="plan"><span class="ic">🗺️</span>الخطة</button>
+  <button data-v="dash"><span class="ic">📊</span>اللوحة</button>
+</nav>
+<div class="toast" id="toast">تم الحفظ ✓</div>
+
+<script>
+"use strict";
+/* ───────── الخطة المرجعية (شهر مالي 21→20) ───────── */
+const AM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const AD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const PLAN=[
+ {y:2026,m:6, sal:1650,ob:1388,exp:262,gold:0,  alloc:0,  trip:0},
+ {y:2026,m:7, sal:1550,ob:1145,exp:300,gold:0,  alloc:100,trip:0},
+ {y:2026,m:8, sal:1550,ob:949, exp:300,gold:0,  alloc:300,trip:0},
+ {y:2026,m:9, sal:1550,ob:949, exp:300,gold:0,  alloc:300,trip:0},
+ {y:2026,m:10,sal:1550,ob:949, exp:300,gold:0,  alloc:300,trip:0},
+ {y:2026,m:11,sal:1550,ob:949, exp:300,gold:0,  alloc:0,  trip:1000},
+ {y:2026,m:12,sal:1550,ob:949, exp:300,gold:0,  alloc:0,  trip:0},
+ {y:2027,m:1, sal:1900,ob:1134,exp:300,gold:0,  alloc:300,trip:0},
+ {y:2027,m:2, sal:3350,ob:1134,exp:300,gold:0,  alloc:800,trip:0},
+ {y:2027,m:3, sal:5750,ob:1134,exp:300,gold:0,  alloc:100,trip:0},
+ {y:2027,m:4, sal:1550,ob:1134,exp:300,gold:0,  alloc:0,  trip:1200},
+ {y:2027,m:5, sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2027,m:6, sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2027,m:7, sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2027,m:8, sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2027,m:9, sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2027,m:10,sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2027,m:11,sal:1550,ob:1134,exp:300,gold:918,alloc:0,  trip:1500},
+ {y:2027,m:12,sal:1550,ob:1134,exp:300,gold:918,alloc:0,  trip:0},
+ {y:2028,m:1, sal:1900,ob:1134,exp:300,gold:918,alloc:500,trip:0},
+ {y:2028,m:2, sal:3350,ob:1134,exp:300,gold:918,alloc:500,trip:0},
+ {y:2028,m:3, sal:5750,ob:1134,exp:300,gold:918,alloc:500,trip:0},
+ {y:2028,m:4, sal:1550,ob:1134,exp:300,gold:918,alloc:0,  trip:1500},
+ {y:2028,m:5, sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2028,m:6, sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2028,m:7, sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2028,m:8, sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2028,m:9, sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2028,m:10,sal:1550,ob:1134,exp:300,gold:918,alloc:250,trip:0},
+ {y:2028,m:11,sal:1550,ob:1134,exp:300,gold:918,alloc:0,  trip:1500},
+ {y:2028,m:12,sal:1550,ob:1134,exp:300,gold:918,alloc:0,  trip:0},
+];
+let potRun=0,cumRun=0;
+PLAN.forEach(p=>{p.left=p.sal+p.gold-p.ob-p.exp;p.toCum=p.left-p.alloc;potRun+=p.alloc-p.trip;p.pot=potRun;cumRun+=p.toCum;p.cum=cumRun;});
+const TARGET=PLAN[PLAN.length-1].cum;             // 28754
+const MIN_D="2026-06-21", MAX_D="2029-01-20", GOLD_D="2027-05-21";
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fromIso=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c);};
+const fmt=(n,dec=0)=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+function fiscalIdx(ds){ // index in PLAN for a date string
+  const d=fromIso(ds); let y=d.getFullYear(),m=d.getMonth()+1;
+  if(d.getDate()<21){m--; if(m===0){m=12;y--;}}
+  return PLAN.findIndex(p=>p.y===y&&p.m===m);
+}
+function monthRange(p){
+  const s=new Date(p.y,p.m-1,21);
+  const e=new Date(p.m===12?p.y+1:p.y,(p.m%12),20);
+  return [iso(s),iso(e)];
+}
+
+/* ───────── محوّل التخزين (Claude أو مستقل على الجوال) ───────── */
+const store=(()=>{
+  if(typeof window!=="undefined"&&window.storage&&typeof window.storage.get==="function")return window.storage;
+  const LS=window.localStorage; // متاح فقط عند فتح الملف خارج Claude (سفاري/الشاشة الرئيسية)
+  return{
+    async get(k){const v=LS.getItem(k);if(v==null)throw new Error("not found");return{key:k,value:v,shared:false};},
+    async set(k,v){LS.setItem(k,v);return{key:k,value:v,shared:false};},
+    async delete(k){LS.removeItem(k);return{key:k,deleted:true,shared:false};},
+    async list(){return{keys:Object.keys(LS)};}
+  };
+})();
+
+/* ───────── الحالة والتخزين ───────── */
+let entries={}, settings={rate:0.306,limit:10}, curDate=MIN_D, curMonth=0;
+async function loadAll(){
+  try{const r=await store.get("fk-entries",false); if(r&&r.value)entries=JSON.parse(r.value);}catch(e){/* أول استخدام */}
+  try{const r=await store.get("fk-settings",false); if(r&&r.value)settings={...settings,...JSON.parse(r.value)};}catch(e){}
+}
+async function saveEntries(){
+  try{await store.set("fk-entries",JSON.stringify(entries),false);}
+  catch(e){alert("تعذّر الحفظ — أعد المحاولة");throw e;}
+}
+async function saveSettings(){
+  try{await store.set("fk-settings",JSON.stringify(settings),false);}catch(e){}
+}
+
+/* ───────── حسابات ───────── */
+function monthStats(i){
+  const p=PLAN[i],[s,e]=monthRange(p);
+  let exp=0,goldU=0,days=0;
+  for(const k in entries){
+    if(k>=s&&k<=e){const v=entries[k];
+      if(typeof v.e==="number"){exp+=v.e;days++;}
+      if(typeof v.g==="number")goldU+=v.g;}
+  }
+  const goldK=goldU*settings.rate;
+  const recorded=days>0;
+  const saveA=recorded? p.sal+goldK-p.ob-exp-p.alloc : null;
+  const diff=recorded? saveA-p.toCum : null;
+  return {p,s,e,exp,goldU,goldK,days,recorded,saveA,diff};
+}
+function globalStats(){
+  let saved=0,plannedRec=0,spent=0,gU=0,gK=0,any=false;
+  PLAN.forEach((_,i)=>{const st=monthStats(i);
+    spent+=st.exp;gU+=st.goldU;gK+=st.goldK;
+    if(st.recorded){any=true;saved+=st.saveA;plannedRec+=st.p.toCum;}});
+  return {saved,diff:saved-plannedRec,spent,gU,gK,any};
+}
+
+/* ───────── شاشة اليوم ───────── */
+const $=id=>document.getElementById(id);
+function clampDate(s){return s<MIN_D?MIN_D:(s>MAX_D?MAX_D:s);}
+function paintDay(){
+  const d=fromIso(curDate);
+  $("dDate").value=curDate;
+  $("dName").textContent=`${AD[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+  const fi=fiscalIdx(curDate),p=PLAN[fi];
+  $("dFmon").textContent=`الشهر المالي: ${AM[p.m-1]} ${p.y}`;
+  const v=entries[curDate]||{};
+  $("inExp").value=typeof v.e==="number"?v.e:"";
+  $("inGold").value=typeof v.g==="number"?v.g:"";
+  $("inNote").value=v.n||"";
+  const goldOk=curDate>=GOLD_D;
+  $("inGold").disabled=!goldOk;
+  $("goldNote").textContent=goldOk?"":"🔒 ربح الذهب يبدأ من 21/5/2027 — حسب خطتك";
+  paintConvert();paintLimit();paintRecent(fi);
+}
+function paintConvert(){
+  const g=parseFloat($("inGold").value)||0;
+  $("goldKwd").textContent=`${fmt(g*settings.rate,1)} د.ك`;
+}
+function paintLimit(){
+  const e=parseFloat($("inExp").value)||0,L=settings.limit;
+  $("limitNote").innerHTML = e===0?`حدّك اليومي: <b class="num">${L} د.ك</b>`
+    : e<=L?`✅ باقي لك اليوم: <b class="teal-t num">${fmt(L-e,1)} د.ك</b>`
+    :`⚠️ <b class="red-t">تجاوزت حدّك بـ <span class="num">${fmt(e-L,1)}</span> د.ك</b>`;
+}
+function entryRow(k){
+  const v=entries[k],d=fromIso(k);
+  const g=typeof v.g==="number"?` • 🥇 <span class="num">${fmt(v.g)}$</span>`:"";
+  return `<div class="entry" data-k="${k}" title="اضغط للتعديل">
+    <span class="d">${AD[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}</span>
+    <span class="num">${typeof v.e==="number"?fmt(v.e,1):"—"} د.ك${g}</span>
+    <button class="del-btn" data-del="${k}" aria-label="حذف">🗑</button></div>`;
+}
+function paintRecent(fi){
+  const [s,e]=monthRange(PLAN[fi]);
+  const keys=Object.keys(entries).filter(k=>k>=s&&k<=e).sort().reverse().slice(0,7);
+  $("recentList").innerHTML=keys.length?keys.map(entryRow).join(""):'<div class="tiny">لا توجد تسجيلات بعد — ابدأ بأول يوم!</div>';
+}
+async function entryListClick(ev){
+  const del=ev.target.closest("[data-del]");
+  if(del){
+    if(!confirm("حذف تسجيل هذا اليوم؟"))return;
+    delete entries[del.dataset.del];await saveEntries();paintAll();return;
+  }
+  const row=ev.target.closest("[data-k]");
+  if(row){curDate=row.dataset.k;show("day");paintDay();}
+}
+async function saveDay(){
+  const e=$("inExp").value,g=$("inGold").value,n=$("inNote").value.trim();
+  const rec={};
+  if(e!=="")rec.e=Math.max(0,parseFloat(e)||0);
+  if(g!==""&&!$("inGold").disabled)rec.g=Math.max(0,parseFloat(g)||0);
+  if(n)rec.n=n;
+  if(Object.keys(rec).length)entries[curDate]=rec; else delete entries[curDate];
+  await saveEntries();
+  $("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1400);
+  paintAll();
+}
+
+/* ───────── شاشة الشهر ───────── */
+function buildMSelect(){
+  $("mSelect").innerHTML=PLAN.map((p,i)=>`<button data-i="${i}">${AM[p.m-1]} ${String(p.y).slice(2)}</button>`).join("");
+  $("mSelect").addEventListener("click",ev=>{
+    const b=ev.target.closest("button");if(!b)return;
+    curMonth=+b.dataset.i;paintMonth();
+  });
+}
+function paintMonth(){
+  [...$("mSelect").children].forEach((b,i)=>b.classList.toggle("on",i===curMonth));
+  $("mSelect").children[curMonth].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  const st=monthStats(curMonth),p=st.p;
+  $("mDays").textContent=`${st.days} يوم مسجَّل`;
+  $("mExpA").textContent=`${fmt(st.exp,1)} د.ك`;
+  $("mExpP").textContent=`• المخطط ${fmt(p.exp)} د.ك`;
+  const eb=$("mExpBar");eb.style.width=Math.min(100,st.exp/p.exp*100)+"%";eb.classList.toggle("over",st.exp>p.exp);
+  $("mGoldA").textContent=`${fmt(st.goldK,1)} د.ك`;
+  $("mGoldUsd").textContent=st.goldU?`${fmt(st.goldU)} $`:"";
+  $("mGoldP").textContent=`• المخطط ${fmt(p.gold)} د.ك`;
+  $("mGoldBar").style.width=(p.gold?Math.min(100,st.goldK/p.gold*100):0)+"%";
+  $("mSaveA").textContent=st.recorded?`${fmt(st.saveA)} د.ك`:"—";
+  $("mSaveP").textContent=`${fmt(p.toCum)} د.ك`;
+  const c=$("mStatus");
+  if(!st.recorded){c.className="chip";c.textContent="لم يُسجَّل بعد";}
+  else if(st.diff>0){c.className="chip ok";c.textContent=`✅ تجاوزت الهدف +${fmt(st.diff)}`;}
+  else if(st.diff===0){c.className="chip mid";c.textContent="✓ حققت الهدف";}
+  else{c.className="chip bad";c.textContent=`⚠ أقل من الهدف ${fmt(st.diff)}`;}
+  const pot=$("mPotInfo");
+  if(p.trip)pot.innerHTML=`🎉 <b>شهر السفرة!</b> تكلفتها <b class="num teal-t">${fmt(p.trip)} د.ك</b> — تُدفع من الوعاء الجاهز، توفيرك ما يتأثر.`;
+  else if(p.alloc)pot.innerHTML=`هذا الشهر تحجز <b class="num gold-t">${fmt(p.alloc)} د.ك</b> للسفرة القادمة • رصيد الوعاء بنهايته: <b class="num">${fmt(p.pot)} د.ك</b>`;
+  else pot.innerHTML=`لا حجز للسفر هذا الشهر — كل المتبقي يروح لتوفيرك 💰`;
+  const keys=Object.keys(entries).filter(k=>k>=st.s&&k<=st.e).sort().reverse();
+  $("mEntries").innerHTML=keys.length?keys.map(entryRow).join(""):'<div class="tiny">لا توجد تسجيلات</div>';
+}
+
+/* ───────── شاشة الخطة ───────── */
+function buildPlan(){
+  $("planList").innerHTML=PLAN.map(p=>{
+    const cls=p.trip?"trip":(p.sal>3000?"jam":"");
+    const [s,e]=monthRange(p);const sd=fromIso(s),ed=fromIso(e);
+    const base=Math.max(1,p.left);
+    const wT=Math.round(p.alloc/base*100), wS=Math.max(0,Math.round(p.toCum/base*100));
+    const badge=p.sal>3000?" 💰":"";
+    return `<div class="plan-card ${cls}">
+      <div class="pc-top"><span class="m">${AM[p.m-1]} ${p.y}${badge}</span>
+        <span class="per num">${sd.getDate()}/${sd.getMonth()+1} → ${ed.getDate()}/${ed.getMonth()+1}</span>
+        <span class="pc-cum num">${fmt(p.cum)} د.ك</span></div>
+      <div class="tiny">المتبقي بعد الالتزامات والمصروف: <b class="num">${fmt(p.left)} د.ك</b> — ينقسم:</div>
+      <div class="split"><i class="sp-trip" style="width:${wT}%"></i><i class="sp-save" style="width:${wS}%"></i></div>
+      <div class="pc-nums"><span class="t1">💼 للسفرة: <span class="num">${fmt(p.alloc)}</span></span>
+        <span class="t2">💰 للتراكمي: <span class="num">${fmt(p.toCum)}</span></span></div>
+      <div class="pc-foot">وعاء السفرة بنهاية الشهر: <b class="num">${fmt(p.pot)} د.ك</b></div>
+      ${p.trip?`<div class="pc-trip">✈ هذا الشهر تسافر! ${fmt(p.trip)} د.ك تُدفع من الوعاء — توفيرك ما يتأثر</div>`:""}
+    </div>`;
+  }).join("")+`<div class="plan-card" style="border-color:var(--gold);text-align:center">
+    <div class="m" style="font-weight:800">🏁 الهدف النهائي: <span class="num gold-t">${fmt(TARGET)} د.ك</span></div></div>`;
+}
+
+/* ───────── اللوحة ───────── */
+function paintDash(){
+  const g=globalStats();
+  const pct=Math.max(0,Math.min(100,g.saved/TARGET*100));
+  $("ingotFill").style.height=pct+"%";
+  $("dashPct").textContent=pct.toFixed(1)+"%";
+  $("dashSaved").textContent=fmt(g.saved);
+  $("dashSpent").textContent=fmt(g.spent,1);
+  $("dashGoldU").textContent=fmt(g.gU);
+  $("dashGoldK").textContent=fmt(g.gK,1);
+  $("dashCombo").innerHTML=fmt(g.gK+g.spent,1)+' <span class="tiny">د.ك</span>';
+  const s=$("dashStatus");
+  if(!g.any){s.textContent="⏳ ابدأ التسجيل اليومي أولاً";s.style.color="var(--mut)";}
+  else if(g.diff>=0){s.textContent=`✅ متقدم على الخطة بـ ${fmt(g.diff)} د.ك`;s.style.color="var(--teal)";}
+  else{s.textContent=`⚠ متأخر عن الخطة بـ ${fmt(-g.diff)} د.ك`;s.style.color="var(--red)";}
+  $("hdrCum").textContent=`${fmt(g.saved)} د.ك`;
+}
+
+/* ───────── تنقّل وتهيئة ───────── */
+function show(v){
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
+  $("v-"+v).classList.add("on");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="month")paintMonth();
+  if(v==="dash")paintDash();
+}
+function paintAll(){paintDay();paintMonth();paintDash();}
+function shiftDay(n){
+  const d=fromIso(curDate);d.setDate(d.getDate()+n);
+  curDate=clampDate(iso(d));paintDay();
+}
+async function init(){
+  await loadAll();
+  $("loader").style.display="none";
+  const today=iso(new Date());
+  curDate=clampDate(today);
+  curMonth=Math.max(0,fiscalIdx(curDate));
+  buildMSelect();buildPlan();
+  $("setRate").value=settings.rate;$("setLimit").value=settings.limit;
+  paintAll();show("day");
+
+  document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v);});
+  $("prevD").onclick=()=>shiftDay(-1);
+  $("nextD").onclick=()=>shiftDay(1);
+  $("dDate").onchange=e=>{curDate=clampDate(e.target.value||MIN_D);paintDay();};
+  $("inGold").oninput=paintConvert;
+  $("inExp").oninput=paintLimit;
+  $("saveBtn").onclick=saveDay;
+  $("recentList").addEventListener("click",entryListClick);
+  $("mEntries").addEventListener("click",entryListClick);
+  $("setRate").onchange=async e=>{settings.rate=Math.max(0.01,parseFloat(e.target.value)||0.306);await saveSettings();paintAll();};
+  $("setLimit").onchange=async e=>{settings.limit=Math.max(1,parseFloat(e.target.value)||10);await saveSettings();paintAll();};
+  $("expBtn").onclick=async()=>{
+    const data=JSON.stringify({entries,settings});
+    try{await navigator.clipboard.writeText(data);alert("✓ انتسخت بياناتك — الصقها بملاحظاتك كنسخة احتياطية");}
+    catch(e){prompt("انسخ النص التالي واحفظه:",data);}
+  };
+  $("impBtn").onclick=async()=>{
+    const t=prompt("الصق نسختك الاحتياطية هنا:");if(!t)return;
+    try{const d=JSON.parse(t);
+      if(d.entries)entries=d.entries;
+      if(d.settings)settings={...settings,...d.settings};
+      await saveEntries();await saveSettings();
+      $("setRate").value=settings.rate;$("setLimit").value=settings.limit;
+      paintAll();alert("✓ تم الاستيراد بنجاح");
+    }catch(e){alert("النص غير صالح — تأكد إنك لصقت النسخة كاملة");}
+  };
+  $("resetBtn").onclick=async()=>{
+    if(!confirm("متأكد؟ سيتم مسح كل التسجيلات نهائياً."))return;
+    entries={};
+    try{await store.delete("fk-entries",false);}catch(e){}
+    paintAll();
+  };
+}
+init();
+</script>
+</body>
+</html>
